@@ -1,7 +1,14 @@
 # DevStart Lab
 
-[![DevStart Lab interface showing the programming roadmap and an interactive learning example](public/media/devstart-lab-preview.png)](https://brunnojob.github.io/devstart-lab/?lang=en)
-STAR for more [![Starred on StarSwap](https://www.fenriryt.me/badge/ineedfoundmyway)](https://www.fenriryt.me/u/ineedfoundmyway?ref=badge)
+[![GitHub stars for brunnojob/devstart-lab](https://img.shields.io/github/stars/brunnojob/devstart-lab?style=for-the-badge&logo=github&logoColor=white&label=Community%20stars&color=a9cdb8&labelColor=161b22&cacheSeconds=300)](https://github.com/brunnojob/devstart-lab/stargazers)
+
+[![Animated English tour of DevStart Lab: roadmap, Python exercises, progress tracking, project search, Git commands, achievements, themes, Two Sum and the project catalog](public/media/devstart-lab-tour.gif)](https://brunnojob.github.io/devstart-lab/?lang=en)
+
+**Watch the tour, then [explore the live app in English →](https://brunnojob.github.io/devstart-lab/?lang=en)**
+The preview loops automatically. Click it to use the interactive tool. Prefer a still image? [View the static preview](public/media/devstart-lab-preview.png).
+
+The community badge follows this repository's GitHub star count; caching may briefly delay updates.
+
 A free guide to programming basics, small projects and your first GitHub contribution. It starts with Python exercises and continues with Git, publishing a repository and opening a pull request.
 
 [Try it in English](https://brunnojob.github.io/devstart-lab/?lang=en) · [Usar em português](https://brunnojob.github.io/devstart-lab/?lang=pt) · [Watch the walkthrough](https://brunnojob.github.io/devstart-lab/media/devstartlab.mp4)
