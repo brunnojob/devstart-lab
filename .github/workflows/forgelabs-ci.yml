@@ -1,0 +1,30 @@
+name: ForgeLabs CI evidence
+on:
+  workflow_run:
+    workflows: [Qualidade]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_url:
+        description: Public Qualidade run to investigate (use the example to test the integration)
+        required: true
+        type: string
+        default: https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1
+permissions:
+  actions: read
+  checks: read
+jobs:
+  evidence:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: brunnojob/ForgeLabs@b04572e5abd1ac146c5c71ffeb122ddaba18b7e1 # v1.1.0
+        id: forgelabs
+        with:
+          run-url: ${{ inputs.run_url }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forgelabs-ci-case
+          path: ${{ steps.forgelabs.outputs.case-path }}
+          retention-days: 7
+          if-no-files-found: error

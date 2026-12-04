@@ -69,7 +69,8 @@ class SecurityTests(unittest.TestCase):
             content = workflow.read_text()
             for reference in re.findall(r'uses:\s*(\S+)', content):
                 self.assertRegex(reference, r'^[\w-]+/[\w-]+@[a-f0-9]{40}$')
-            self.assertIn('persist-credentials: false', content)
+            if re.search(r'uses:\s*actions/checkout@', content):
+                self.assertIn('persist-credentials: false', content)
 
 
 if __name__ == '__main__':
