@@ -45,7 +45,16 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open the address printed by Vite. To check a change:
+Open `http://localhost:5173/devstart-lab/`. With Docker Compose instead of a
+local Node.js installation:
+
+```sh
+docker compose up
+```
+
+The development container installs locked dependencies into a separate volume.
+See [development troubleshooting](docs/development.md#development-troubleshooting)
+for file watching, occupied ports and CSS checks. To check a change:
 
 ```sh
 npm run typecheck
