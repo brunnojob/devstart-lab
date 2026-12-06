@@ -23,6 +23,12 @@ try {
   await page.goto(base + '?lang=en');
   await page.locator('.roadmap-item').last().waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  const styles = await page.evaluate(() => ({
+    loaded: [...document.styleSheets].some(sheet => sheet.href?.includes('/assets/') && sheet.cssRules.length > 0),
+    card: getComputedStyle(document.querySelector('.project-card')).boxSizing,
+  }));
+  assert.equal(styles.loaded, true, 'Production stylesheet must load');
+  assert.equal(styles.card, 'border-box', 'Production CSS must apply to rendered cards');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   assert.match(await page.locator('h1').innerText(), /Learn programming logic/);
   await page.getByRole('link', { name: 'Try the first exercise', exact: true }).click();
