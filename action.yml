@@ -1,0 +1,28 @@
+name: DevStart Pages Link Check
+description: Check local links and assets in a built static site before publishing to GitHub Pages.
+author: BrunnoDev
+branding:
+  icon: link
+  color: blue
+inputs:
+  site-directory:
+    description: Site build output directory relative to the checked-out workspace
+    default: dist
+  page-directory:
+    description: Subdirectory to scan, relative to the site build output directory
+    default: '.'
+  base-path:
+    description: Site URL prefix, such as /my-repository/ for a GitHub Pages project site
+    default: '/'
+runs:
+  using: composite
+  steps:
+    - name: Check local HTML links
+      shell: bash
+      env:
+        SITE_DIRECTORY: ${{ inputs.site-directory }}
+        PAGE_DIRECTORY: ${{ inputs.page-directory }}
+        BASE_PATH: ${{ inputs.base-path }}
+      run: |
+        python3 "$GITHUB_ACTION_PATH/scripts/check-proof-pages.py" \
+          --root "$SITE_DIRECTORY" --scope "$PAGE_DIRECTORY" --base-path "$BASE_PATH"

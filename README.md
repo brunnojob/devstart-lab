@@ -69,6 +69,19 @@ Build output uses the `/devstart-lab/` base path. For browser checks, the catalo
 
 Found a confusing step or an example that does not work? [Open an issue](https://github.com/brunnojob/devstart-lab/issues) with the step, what you tried and what happened. Corrections to examples, accessibility improvements and translation fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 
+## Check a static site in GitHub Actions
+
+The **DevStart Pages Link Check** Action checks local links and assets in a built site before deployment. Add the step after your build on a runner with Python 3.10 or later, and replace the reference with a reviewed commit SHA.
+
+```yaml
+- uses: brunnojob/devstart-lab@<commit-sha>
+  with:
+    site-directory: dist
+    base-path: /my-repository/
+```
+
+Use `base-path: /` for a site served from the domain root. Set `page-directory` to scan a subdirectory while still resolving links against the full build. The check reports missing `href` and `src` targets and fails if there are any. It skips external URLs and same-page fragments and does not validate fragment targets. It needs no API credentials.
+
 ## Sponsor
 
 Help keep DevStart Lab free with a contribution on [Buy Me a Coffee](https://buymeacoffee.com/brunnodev). Support includes code reviews, project guidance and collaboration opportunities.
