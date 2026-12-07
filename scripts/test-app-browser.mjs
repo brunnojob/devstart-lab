@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { chromium } from '../.qa/node_modules/playwright/index.mjs';
 
 const base = 'http://127.0.0.1:4918/devstart-lab/';
@@ -56,7 +57,57 @@ try {
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   assert.equal(await page.locator('.roadmap-item').count(), 20);
-  assert.equal(await page.locator('.project-card').count(), 25);
+  assert.equal(await page.locator('.project-card').count(), 37);
+  await page.locator('#project-search').fill('terminal photo');
+  assert.equal(await page.locator('.project-card').count(), 1);
+  assert.equal(await page.locator('.project-card h3').innerText(), 'Terminal photo organizer');
+  await page.locator('#project-search').clear();
+  assert.equal(await page.locator('#lab-task option').count(), 8);
+  assert.equal(await page.locator('#lab-title').innerText(), 'A pair for the trip');
+  const answer = page.locator('#lab-answer');
+  const verdict = page.locator('#lab-verdict');
+  await answer.fill('not JSON');
+  await page.locator('#lab-run').click();
+  assert.equal(await verdict.getAttribute('data-result'), 'invalid');
+  await answer.fill('[3, 2]');
+  await answer.press('Enter');
+  assert.equal(await verdict.getAttribute('data-result'), 'failed');
+  await answer.fill('[2, 3]');
+  await answer.press('Enter');
+  assert.equal(await verdict.innerText(), 'Case passed.');
+  await page.locator('#language-select').selectOption('pt');
+  assert.equal(await verdict.innerText(), 'Caso passou.');
+  assert.equal(await answer.inputValue(), '[2, 3]');
+  await page.locator('#lab-case').selectOption({ value: '1' });
+  assert.equal(await answer.inputValue(), '');
+  await page.locator('#lab-reveal').click();
+  assert.equal(await page.locator('#lab-expected').innerText(), '[0,1]');
+  const downloadStarted = page.waitForEvent('download');
+  await page.locator('#lab-download').click();
+  const download = await downloadStarted;
+  assert.equal(download.suggestedFilename(), 'pair-for-the-trip.py');
+  const starter = await readFile(await download.path(), 'utf8');
+  const solution = [
+    '    for i, price in enumerate(prices):',
+    '        for j in range(i + 1, len(prices)):',
+    '            if price + prices[j] == budget:',
+    '                return [i, j]',
+    '    return []',
+  ].join('\n');
+  const python = spawnSync('python3', ['-'], {
+    input: starter.replace('    raise NotImplementedError', solution), encoding: 'utf8',
+  });
+  assert.equal(python.status, 0, python.stderr || python.error?.message);
+  await page.locator('#lab-task').selectOption('workshop-inventory');
+  assert.equal(await page.locator('#lab-hint-details').getAttribute('open'), null);
+  await answer.fill('1');
+  await answer.press('Enter');
+  assert.equal(await verdict.getAttribute('data-result'), 'failed');
+  await answer.fill('true');
+  await answer.press('Enter');
+  assert.equal(await verdict.getAttribute('data-result'), 'passed');
+  await page.locator('#language-select').selectOption('en');
+  assert.equal(await page.locator('#lab-title').innerText(), 'Workshop inventory');
   await page.locator('.roadmap-item input[type=checkbox]').first().check();
   await page.reload();
   assert.equal(await page.locator('.roadmap-item input[type=checkbox]').first().isChecked(), true);
@@ -126,7 +177,7 @@ try {
   await restricted.locator('.roadmap-item input[type=checkbox]').first().check();
   assert.equal(await restricted.locator('#progress-bar').getAttribute('aria-valuenow'), '1');
   await context.close();
-  console.log('PASS: English UI, persistence, theme, command injection rejection, hostile import, mobile layout, CSP enforcement and blocked-storage fallback');
+  console.log('PASS: algorithm lab, Python download, English UI, persistence, theme, command injection rejection, hostile import, mobile layout, CSP enforcement and blocked-storage fallback');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

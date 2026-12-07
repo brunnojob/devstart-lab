@@ -1,23 +1,25 @@
 type PageOptions = {
   stepCount: number;
   projectCount: number;
+  challengeCount: number;
   defaults: { owner: string; repository: string; branch: string };
 };
 
 export function createPage({
   stepCount,
   projectCount,
+  challengeCount,
   defaults,
 }: PageOptions): string {
   return `
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="#inicio" aria-label="DevStart Lab, início"
-      ><span class="brand-mark">D<span>.</span></span
-      ><span>DevStart <b>Lab</b></span></a
+      ><img class="lab-logo" src="./favicon.svg" width="40" height="40" alt="" />
+      <span>DevStart <b>Lab</b></span></a
     >
     <nav aria-label="Navegação principal">
-      <a href="#roadmap">Roadmap</a><a href="#projetos">Projetos</a
+      <a href="#desafios">Desafios</a><a href="#roadmap">Roadmap</a><a href="#projetos">Projetos</a
       ><a href="#pull-request">Primeiro PR</a
       ><a href="#conquistas">Conquistas</a
       ><a href="./proofs/">Projetos em execução</a>
@@ -60,8 +62,8 @@ export function createPage({
       <div class="hero-actions">
         <a class="button primary" href="#step-logica-problemas"
           >Fazer o primeiro exercício <span aria-hidden="true">→</span></a
-        ><a class="button secondary" href="#step-conta"
-          >Já programo: aprender GitHub</a
+        ><a class="button secondary" href="#desafios"
+          >Abrir bancada de desafios</a
         >
       </div>
       <p class="hero-note">
@@ -105,10 +107,23 @@ export function createPage({
     <div class="shell stat-grid">
       <div><strong>${stepCount}</strong><span>passos práticos</span></div>
       <div><strong>${projectCount}</strong><span>ideias de projetos</span></div>
-      <div><strong>Git</strong><span>do repositório ao PR</span></div>
+      <div><strong>${challengeCount}</strong><span>desafios de algoritmos</span></div>
       <p>
         Sem cadastro. Sem token. Seu progresso fica <b>no seu navegador.</b>
       </p>
+    </div>
+  </section>
+  <section id="desafios" class="section lab-section">
+    <div class="shell">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Bancada de algoritmos</p>
+          <h2>Teste seu <em>raciocínio.</em></h2>
+          <p>Preveja a saída de cada caso no navegador ou baixe os testes para implementar sua solução em Python.</p>
+        </div>
+      </div>
+      <div id="challenge-lab" data-no-translate></div>
+      <p class="route-note"><a class="inline-link" href="./challenges/two-sum/">LeetCode: Two Sum em Python (guia em inglês) →</a></p>
     </div>
   </section>
   <section id="roadmap" class="section shell">
@@ -183,7 +198,6 @@ export function createPage({
         linguagem.
       </p>
     </div>
-    <p class="shell route-note"><a class="inline-link" href="./challenges/two-sum/">LeetCode: Two Sum em Python (guia em inglês) →</a></p>
     <div id="roadmap-list" class="roadmap-list"></div>
   </section>
   <section id="projetos" class="section section-tinted">
@@ -384,8 +398,8 @@ export function createPage({
 <footer>
   <div class="shell footer-inner">
     <a class="brand" href="#inicio"
-      ><span class="brand-mark">D<span>.</span></span
-      ><span>DevStart <b>Lab</b></span></a
+      ><img class="lab-logo" src="./favicon.svg" width="40" height="40" alt="" />
+      <span>DevStart <b>Lab</b></span></a
     >
     <p>
       Criado por

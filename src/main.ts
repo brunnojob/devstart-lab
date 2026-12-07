@@ -1,5 +1,7 @@
 import './styles.css';
 import { createPage } from './ui/page';
+import { mountChallengeLab } from './ui/challenge-lab';
+import { challenges } from './data/challenges';
 import { translateDOM, type Language } from './lib/i18n';
 import { roadmap } from './data/roadmap';
 import { projects, type Difficulty, type Project } from './data/projects';
@@ -157,6 +159,7 @@ let currentCommands = '';
 app.innerHTML = createPage({
   stepCount: roadmap.length,
   projectCount: projects.length,
+  challengeCount: challenges.length,
   defaults: gitDefaults[language],
 });
 function byId<T extends HTMLElement>(id: string): T {
@@ -191,6 +194,8 @@ function externalLink(href: string, label: string): HTMLAnchorElement {
   }
   return link;
 }
+
+const setChallengeLanguage = mountChallengeLab(byId('challenge-lab'), language);
 
 const ui = {
   toast: byId<HTMLDivElement>('toast'),
@@ -664,6 +669,7 @@ byId<HTMLSelectElement>('language-select').addEventListener(
       if (!editedCommandFields.has(name))
         field.value = gitDefaults[language][name as keyof typeof commandFields];
     }
+    setChallengeLanguage(language);
     renderCommands();
     try {
       localStorage.setItem('devstart-language', language);

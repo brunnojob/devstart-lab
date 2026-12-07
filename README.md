@@ -15,14 +15,15 @@ A free guide to programming basics, small projects and your first GitHub contrib
 
 ## Using the guide
 
-If you are starting from scratch, work through the first eight steps: break down a problem, practice Python basics and build a small terminal program. Run the examples in your own Python environment; the guide does not execute them for you.
+If you are starting from scratch, work through the first eight steps: break down a problem, practice Python basics and build a small terminal program. Run the examples in your own Python environment. The algorithm lab also lets you check predicted outputs in the browser and download Python unit tests for your solution.
 
 If you already code, jump to the GitHub steps. They cover creating a repository, writing a README, using branches and proposing a focused change through a pull request.
 
 The app includes:
 
 - 20 learning steps with explanations, tasks and reference links.
-- 25 project ideas with requirements, difficulty filters and suggested extensions.
+- 37 project ideas with requirements, difficulty filters and suggested extensions.
+- 8 original algorithm challenges with hints, 26 test cases, downloadable Python tests and links to related LeetCode problems.
 - A Git command generator for your own repository or a fork.
 - Checklists and saved project ideas, stored in your browser.
 - JSON import and export for backing up progress.
