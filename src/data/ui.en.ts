@@ -1,4 +1,13 @@
 export const uiEnglish: Record<string, string> = {
+  'Desafios': 'Challenges',
+  'Abrir bancada de desafios': 'Open the challenge lab',
+  'desafios de algoritmos': 'algorithm challenges',
+  'Bancada de algoritmos': 'Algorithm lab',
+  'Teste seu': 'Test your',
+  'raciocínio.': 'reasoning.',
+  'Preveja a saída de cada caso no navegador ou baixe os testes para implementar sua solução em Python.': 'Predict each test output in your browser or download the tests to implement your solution in Python.',
+  'Ferramentas de terminal': 'Command-line tools',
+
   'LeetCode: Two Sum em Python (guia em inglês) →': 'LeetCode: Two Sum in Python (English guide) →',
   'GUIA GRATUITO PARA INICIANTES EM PROGRAMAÇÃO':
     'A FREE GUIDE FOR PROGRAMMING BEGINNERS',
