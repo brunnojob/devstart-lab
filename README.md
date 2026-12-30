@@ -83,6 +83,18 @@ The **DevStart Pages Link Check** Action checks local links and assets in a buil
 
 Use `base-path: /` for a site served from the domain root. Set `page-directory` to scan a subdirectory while still resolving links against the full build. The check reports missing `href` and `src` targets and fails if there are any. It skips external URLs and same-page fragments and does not validate fragment targets. It needs no API credentials.
 
+### Check a local build
+
+Run the same check before pushing with Python 3.10 or later. The script uses only the standard library.
+
+```sh
+python3 scripts/check-proof-pages.py --site-dir dist --base-path /my-repository/
+```
+
+Add `--page-dir guide` to scan HTML under `dist/guide` while still checking links to assets elsewhere in `dist`. With `--site-dir` or `--page-dir`, omitted inputs follow the Action defaults of `./dist`, the entire site and `/`. The script lists each missing target next to its source file and exits with status 1 if any check fails.
+
+Running the script without either directory flag keeps the DevStart proof check used by this repository, scanning `dist/proofs` under `/devstart-lab/`.
+
 ## Sponsor
 
 Help keep DevStart Lab free with a contribution on [Buy Me a Coffee](https://buymeacoffee.com/brunnodev). Support includes code reviews, project guidance and collaboration opportunities.
