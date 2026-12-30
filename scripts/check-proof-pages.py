@@ -65,13 +65,29 @@ def check(root, scope, base_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Check built HTML files for missing local link targets.')
-    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1] / 'dist')
-    parser.add_argument('--scope', type=Path, default=Path('proofs'))
-    parser.add_argument('--base-path', default='/devstart-lab/')
+    parser = argparse.ArgumentParser(
+        description='Check built HTML files for missing local link targets.',
+        epilog='Without --site-dir or --page-dir, use the DevStart defaults: dist/proofs under /devstart-lab/.',
+    )
+    sites = parser.add_mutually_exclusive_group()
+    sites.add_argument('--site-dir', type=Path, help='Built site directory (default: ./dist).')
+    sites.add_argument('--root', type=Path, help='Override the DevStart build root.')
+    pages = parser.add_mutually_exclusive_group()
+    pages.add_argument('--page-dir', type=Path, help='Directory to scan inside the site (default: entire site).')
+    pages.add_argument('--scope', type=Path, help='Override the DevStart proofs directory.')
+    parser.add_argument('--base-path', help='Site URL prefix, such as /my-repository/ (default: /).')
     args = parser.parse_args()
+    if args.site_dir is not None or args.page_dir is not None:
+        default_root, default_scope, default_base = Path('dist'), Path('.'), '/'
+    else:
+        default_root = Path(__file__).resolve().parents[1] / 'dist'
+        default_scope, default_base = Path('proofs'), '/devstart-lab/'
+
+    root = args.site_dir or args.root or default_root
+    scope = args.page_dir or args.scope or default_scope
+    base_path = default_base if args.base_path is None else args.base_path
     try:
-        checked, failures = check(args.root, args.scope, args.base_path)
+        checked, failures = check(root, scope, base_path)
     except (OSError, ValueError) as error:
         parser.exit(1, f'FAIL: {error}\n')
     if failures:
